@@ -23,7 +23,7 @@ sudo nmap -p- --min-rate 5000 -oN nmap-control-allports.txt 192.168.56.105
 ```
 Four ports open: 22, 80, 110, and an unusual **30109**.
 
-![nmap all ports](01-nmap-allports.png)
+![Screenshot](nmap.png)
 
 Service/version detection on those ports:
 ```bash
