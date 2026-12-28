@@ -23,7 +23,7 @@ sudo nmap -p- --min-rate 5000 -oN nmap-control-allports.txt 192.168.56.105
 ```
 Four ports open: 22, 80, 110, and an unusual **30109**.
 
-![Screenshot](nmap.png)
+![Screenshot](nmap1.png)
 
 Service/version detection on those ports:
 ```bash
@@ -31,8 +31,7 @@ sudo nmap -sC -sV -p22,80,110,30109 -oN nmap-control-deep.txt 192.168.56.105
 ```
 SSH = OpenSSH 7.9p1 Debian, HTTP = Apache 2.4.38, 110 = POP3, and 30109 banners as **"Verison Out Of Date"** (a custom service).
 
-![nmap deep 1](02-nmap-deep-1.png)
-![nmap deep 2](03-nmap-deep-2.png)
+![Screenshot](nmap.png)
 
 ---
 
