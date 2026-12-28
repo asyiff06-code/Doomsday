@@ -39,15 +39,15 @@ SSH = OpenSSH 7.9p1 Debian, HTTP = Apache 2.4.38, 110 = POP3, and 30109 banners 
 
 **Purpose:** explore the web app for entry points. The homepage shows a doomsday **countdown** (a decoy / timer).
 
-![countdown homepage](04-countdown-home.png)
+![Screenshot](counting.png)
 
 Viewing `resources/countdown.js` confirms it's just a front-end timer (no secret here).
 
-![countdown.js](05-countdown-js.png)
+![Screenshot](counting1.png)
 
 Directory listing is enabled on `/resources/` (fonts, logos, `earth.jpg`).
 
-![resources index](06-resources-index.png)
+![Screenshot](resources.png)
 
 **Directory brute-force** to find hidden paths:
 ```bash
@@ -55,15 +55,15 @@ gobuster dir -u http://192.168.56.105 -w /usr/share/wordlists/dirbuster/director
 ```
 Found: `/login/`, `/resources/`, `/javascript/`, `/flag.php`, `/phpmyadmin/`.
 
-![gobuster](07-gobuster.png)
+
 
 `flag.php` is the win page — currently **not completed**:
 
-![flag.php before](08-flagphp-before.png)
+![Screenshot](flagphp.png)
 
 The real entry point is the **login portal** at `/login/`:
 
-![login page](09-login-page.png)
+![Screenshot](loginportal.png)
 
 ---
 
@@ -78,7 +78,7 @@ Password: x
 ```
 This logs in as **Administrator** and reveals a **"Query Email"** function.
 
-![login bypass → admin panel](10-login-bypass-admin.png)
+![Screenshot](sql injection.png)
 
 The "Query Email" (`qUser`) parameter is vulnerable to **UNION-based SQLi** (1 column). Dump the `users` table:
 ```
@@ -86,7 +86,7 @@ zzz' UNION SELECT group_concat(username,0x3a,password SEPARATOR 0x0a) FROM users
 ```
 Returns 8 users with MD5 password hashes.
 
-![SQLi union dump](11-sqli-union-dump.png)
+![Screenshot](passwordhash.png)
 
 Repeat the injection from the terminal (keeping the session cookie) to script it:
 ```bash
